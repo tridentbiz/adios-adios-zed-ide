@@ -61,11 +61,18 @@ impl AdiosPlugin {
     /// Sync with ecosystem
     pub async fn sync_with_ecosystem(&mut self) -> PluginResult<()> {
         if let Some(bus) = &self.bus {
-            // Publish sync event
-            bus.publish(adios_core::events::Event::PluginSync {
-                plugin_id: self.info.id.clone(),
-                timestamp: chrono::Utc::now(),
+            // Publish custom sync event
+            let sync_data = serde_json::json!({
+                "plugin_id": self.info.id,
+                "timestamp": chrono::Utc::now(),
+                "status": "syncing"
             });
+            
+            bus.publish(adios_core::events::Event::custom(
+                "plugin_sync",
+                &self.info.id,
+                sync_data
+            ));
             
             self.state.last_sync = Some(chrono::Utc::now());
         }
