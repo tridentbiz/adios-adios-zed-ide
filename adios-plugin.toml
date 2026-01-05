@@ -1,13 +1,13 @@
 [plugin]
 name = "adios-zed-ide"
-version = "0.1.0"
-description = "AdiOS adios-zed-ide plugin"
+version = "1.0.0"
+description = "Professional AI-enhanced code editor optimized for data engineering and ML workflows"
 category = "development"
-license = "MIT"
+license = "Commercial"
 author = "TridentBiz Team <team@tridentbiz.com>"
-homepage = "https://github.com/tridentbiz/adios-adios-zed-ide"
-repository = "https://github.com/tridentbiz/adios-adios-zed-ide"
-keywords = ["adios", "plugin", "development", "adios-zed-ide"]
+homepage = "https://github.com/tridentbiz/adios-zed-ide"
+repository = "https://github.com/tridentbiz/adios-zed-ide"
+keywords = ["ide", "editor", "data-engineering", "ml", "ai-assisted", "professional"]
 
 [compatibility]
 adios-core = ">=1.0.0"
@@ -15,13 +15,122 @@ platforms = ["wava", "ewa", "mava"]
 
 [dependencies]
 required_core_services = []
-optional_core_services = ["adios-luna-ai", "adios-sync-protocol"]
-system_dependencies = []
+optional_core_services = ["adios-luna-ai", "adios-sync-protocol", "adios-team-sync"]
+system_dependencies = ["git", "node", "python"]
+
+[commercial]
+license_type = "freemium"
+pricing_model = "subscription"
+free_tier = true
+trial_days = 30
+
+[commercial.tiers.community]
+price = 0
+features = [
+    "basic_editing",
+    "syntax_highlighting", 
+    "file_explorer",
+    "git_basic",
+    "plugin_system",
+    "basic_themes"
+]
+
+[commercial.tiers.pro]
+price = 2900  # $29.00 in cents
+features = [
+    "ai_completion",
+    "advanced_debugging",
+    "data_preview",
+    "notebook_integration",
+    "team_sync",
+    "advanced_git",
+    "performance_profiling"
+]
+
+[commercial.tiers.enterprise]
+price = 9900  # $99.00 in cents
+features = [
+    "enterprise_auth",
+    "audit_logging",
+    "custom_themes",
+    "priority_support",
+    "security_scanning",
+    "custom_extensions",
+    "compliance_tools"
+]
+
+[target_audience]
+primary = ["data_engineers", "data_scientists", "ml_engineers", "developers"]
+secondary = ["analysts", "researchers", "students"]
+use_cases = [
+    "data_pipeline_development",
+    "ml_model_creation", 
+    "analytics_workflows",
+    "notebook_development",
+    "sql_development",
+    "python_data_science"
+]
 
 [marketplace]
-price = "free"
-support_tier = "community"
+price = "freemium"
+support_tier = "commercial"
 standalone_sellable = true
+revenue_share = 70  # Plugin developer gets 70%
 
 [integration]
 circular_flow = ["learn", "capture", "improve"]
+requires_ewa = false
+enhanced_with_ewa = true
+wava_optimized = true
+mava_compatible = false
+
+event_handlers = [
+    "file_changed",
+    "project_opened", 
+    "git_commit",
+    "debug_session",
+    "ai_completion_request"
+]
+
+message_types = [
+    "editor_state",
+    "completion_request",
+    "debug_info",
+    "team_sync",
+    "usage_metrics"
+]
+
+services = [
+    "language_server",
+    "debugger",
+    "git_integration",
+    "ai_completion",
+    "team_collaboration"
+]
+
+[platform_integration]
+# Standalone capabilities
+standalone = [
+    "full_ide_functionality",
+    "cross_platform_support",
+    "plugin_ecosystem",
+    "git_integration"
+]
+
+# Enhanced with Wava workstation
+wava_enhanced = [
+    "workload_optimization",
+    "context_awareness", 
+    "performance_monitoring",
+    "automated_workflows",
+    "system_integration"
+]
+
+# Supercharged with Ewa data platform
+ewa_enhanced = [
+    "data_lineage_visualization",
+    "schema_discovery",
+    "query_optimization",
+    "governance_integration",
+    "data_catalog_access"
+]
